@@ -1,0 +1,63 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart{% endblock title %}
+
+{% block main-content %}
+<div class="container my-5">
+    <div class="row">
+        {% if cart_items %}
+        <div class="col-md-8">
+            <h2>Cart</h2>
+            {% for item in cart_items %}
+            <div class="card mb-3">
+                <div class="row g-0">
+                    <div class="col-md-4 text-center">
+                        <img src="{{ item.product.Product_image.url }}" alt="{{ item.product.title }}" class="img-fluid p-3" style="max-height: 150px;">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ item.product.title }}</h5>
+                            <p class="card-text text-muted">{{ item.product.description }}</p>
+                            <div class="d-flex align-items-center mb-3">
+                                <label for="quantity{{ item.product.id }}" class="me-2">Quantity:</label>
+                                <button class="btn btn-outline-secondary btn-sm me-2 minus-cart" pid="{{ item.product.id }}">-</button>
+                                <input type="number" id="quantity{{ item.product.id }}" class="px-2" value="{{ item.quantity }}" min="1" max="100" pid="{{ item.product.id }}" />
+                                <button class="btn btn-outline-secondary btn-sm ms-2 plus-cart" pid="{{ item.product.id }}">+</button>
+                            </div>
+                            <a href="{% url 'remove-from-cart' item.id %}" class="btn btn-secondary">Remove item</a>
+                            <p class="mt-3"><strong>Rs. {{ item.product.discounted_price|stringformat:".2f" }}</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="col-md-4">
+            <h2>The Total Amount of</h2>
+            <div class="card p-3 shadow-sm">
+                <div class="mb-3 d-flex justify-content-between">
+                    <span>Amount</span>
+                    <span>Rs. {{ total|stringformat:".2f" }}</span>
+                </div>
+                <div class="mb-3 d-flex justify-content-between">
+                    <span>Shipping</span>
+                    <span>Rs. 40.00</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between fw-bold">
+                    <span>Total (including GST)</span>
+                    <span>Rs. {{ total|add:40|stringformat:".2f" }}</span>
+                </div>
+                <button class="btn btn-primary w-100 mt-3">Place Order</button>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12 text-center">
+            <h3>Your cart is empty</h3>
+            <a href="{% url 'home' %}" class="btn btn-primary">Continue Shopping</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock main-content %}

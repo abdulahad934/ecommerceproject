@@ -1,0 +1,46 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %} Address {% endblock title %}
+{% block main-content %}
+
+<div class="container my-5">
+    <div class="row">
+        <h3>Welcome <span class="text-capitalize">{{ request.user }}</span></h3>
+        
+        <div class="col-sm-2 border-end">
+            <ul class="list-unstyled">
+                <li><a href="{% url 'profile' %}" class="btn btn-outline-primary w-100 my-1">Profile</a></li>
+                <li><a href="{% url 'address' %}" class="btn btn-primary w-100 my-1">Address</a></li>
+            </ul>
+        </div>
+
+        <div class="col-sm-8 offset-sm-1">
+            <div class="row">
+                {% if add %}
+                    {% for ad in add %}
+                        <div class="col-sm-6">
+                            <div class="card m-2 shadow-sm">
+                                <div class="card-body">
+                                   <h5 class="card-title">Address {{ forloop.counter }}</h5>
+                                   <p><strong>Name:</strong> {{ ad.name }}</p>
+                                   <p><strong>Mobile:</strong> {{ ad.mobile }}</p>
+                                   <p><strong>Locality:</strong> {{ ad.locality }}</p>
+                                   <p><strong>City:</strong> {{ ad.city }}</p>
+                                   <p><strong>State:</strong> {{ ad.state }}</p>
+                                   <p><strong>Zipcode:</strong> {{ ad.zipcode }}</p>
+                                   <p class="text-center">
+                                      <a href="{% url 'updateAddress' pk=ad.id %}" class="btn btn-primary">Update</a>
+                                   </p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No addresses saved yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock main-content %}

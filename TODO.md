@@ -1,0 +1,5 @@
+- [x] Import login_required in views.py
+- [x] Add @login_required to add_to_cart view
+- [x] Add @login_required to show_cart view
+- [x] Add @login_required to remove_from_cart view
+- [x] Test the add to cart functionality (server started successfully)

@@ -1,0 +1,45 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %} {{ category_name }} {% endblock title %}
+
+{% block main-content %}
+<div class="container my-5">
+    <div class="row">
+        <!-- Sidebar Products -->
+        <div class="col-md-3">
+            <div class="list-group">
+                {% for prod in all_products %}
+                <a href="{{ request.path }}?product={{ prod.id }}"
+                   class="list-group-item list-group-item-action {% if prod.id|stringformat:'s' == current_product_id %}active{% endif %}">
+                   {{ prod.title }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Product Section -->
+        <div class="col-md-9">
+            <div class="row">
+                {% for prod in products %}
+                <div class="col-md-4 text-center mb-4">
+                    <a href="{% url 'product-detail' prod.id %}" class="btn">
+                        <div>
+                            <img src="{{ prod.Product_image.url }}" width="200" height="200" class="img-fluid"/>
+                            <div class="fw-bold">{{ prod.title }}</div>
+                            <div class="fw-bold text-danger">
+                                Rs.{{ prod.discounted_price }}/-
+                                <small class="fw-light text-decoration-line-through">
+                                    Rs.{{ prod.selling_price }}
+                                </small>
+                            </div>
+                            <a href="{% url 'add-to-cart' %}?prod_id={{ prod.id }}" class="btn btn-primary mt-2">Add to Cart</a>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock main-content %}
